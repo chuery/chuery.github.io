@@ -1,0 +1,49 @@
+.infoPage {
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg);
+  overflow: hidden;
+  padding: 84px 48px 84px 144px;
+}
+
+.infoMap {
+  position: absolute;
+  left: 294px;
+  top: 73px;
+  width: 1264px;
+  height: 692px;
+  object-fit: contain;
+  object-position: bottom;
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.infoContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 760px;
+  color: var(--text);
+}
+
+.infoTitle {
+  color: var(--title);
+  font-weight: 700;
+  font-size: 20px;
+  margin: 0;
+}
+
+.infoStatus {
+  font-size: 20px;
+  margin: 0;
+}
+
+.backLink {
+  align-self: flex-start;
+  color: var(--title);
+  text-decoration: underline;
+  font-size: 18px;
+}

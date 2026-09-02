@@ -1,0 +1,22 @@
+.domePage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.canvasBox {
+  position: absolute;
+  inset: 0;
+}
+
+.backLink {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 1;
+  color: var(--title);
+  text-decoration: underline;
+  font-size: 18px;
+}
