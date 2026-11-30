@@ -1,9 +1,31 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import profile from '../assets/profile.png'
 import GeodesicDome from '../components/GeodesicDome'
 import CurvedText from '../components/CurvedText'
 import './Home.css'
 
+// The dome's on-screen size scales with its canvas, so the curved text has to scale
+// with it too or the ring detaches. Ratios preserve the values tuned at a 650px dome.
+const TEXT_RADIUS_RATIO = 330 / 650
+const TEXT_FONT_RATIO = 20 / 650
+const MIN_TEXT_FONT_SIZE = 11
+
 export default function Home() {
+  const domeRef = useRef<HTMLDivElement>(null)
+  const [domeSize, setDomeSize] = useState(0)
+
+  useEffect(() => {
+    const el = domeRef.current
+    if (!el) return
+
+    const observer = new ResizeObserver(([entry]) => {
+      setDomeSize(entry.contentRect.width)
+    })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <div className="page">
       <div className="hero">
@@ -14,21 +36,23 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="domeWrap">
+        <div className="domeWrap" ref={domeRef}>
           <div className="domeCanvasBox">
             <GeodesicDome />
           </div>
-          <div className="curvedTextBox">
-            <CurvedText
-              text="more about what i think and do, and why"
-              radius={330}
-              startAngle={190}
-              endAngle={-20}
-              spacing={0.7}
-              color="#c7cbff"
-              fontSize={20}
-            />
-          </div>
+          {domeSize > 0 && (
+            <div className="curvedTextBox">
+              <CurvedText
+                text="more about what i think and do, and why"
+                radius={domeSize * TEXT_RADIUS_RATIO}
+                startAngle={190}
+                endAngle={-20}
+                spacing={0.7}
+                color="#c7cbff"
+                fontSize={Math.max(MIN_TEXT_FONT_SIZE, domeSize * TEXT_FONT_RATIO)}
+              />
+            </div>
+          )}
         </div>
       </div>
 
@@ -42,9 +66,9 @@ export default function Home() {
       </div>
 
       <footer className="footer">
-        <a className="cv" href="/cv">
+        <Link className="cv" to="/cv">
           cv
-        </a>
+        </Link>
         <nav className="links">
           <a href="https://www.linkedin.com/in/chuer-yang-1b8026242/" target="_blank" rel="noreferrer">
             LinkedIn

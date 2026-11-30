@@ -1,7 +1,11 @@
 .page {
+  /* Single knob for the dome's footprint. Home.tsx measures the rendered size off
+     this to scale the curved text with it, so don't hardcode the dome size elsewhere. */
+  --dome-size: clamp(200px, 42vw, 650px);
+
   min-height: 100vh;
   background: var(--bg);
-  padding: 100px 6vw 16px 135px;
+  padding: clamp(40px, 6.6vw, 100px) 6vw 16px clamp(16px, 9vw, 135px);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -9,10 +13,12 @@
 
 .hero {
   display: flex;
-  flex-wrap: wrap;
+  /* nowrap keeps the dome to the right of the photo at every width; both columns
+     are sized in viewport units so they shrink instead of wrapping. */
+  flex-wrap: nowrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 48px;
+  gap: clamp(16px, 3vw, 48px);
 }
 
 .intro {
@@ -21,6 +27,7 @@
   align-items: flex-start;
   gap: 28px;
   margin-top: 30px;
+  min-width: 0;
 }
 
 .title {
@@ -34,20 +41,21 @@
 .photoFrame {
   display: inline-block;
   border: 2px solid var(--title);
-  padding: 20px;
+  padding: clamp(6px, 1.3vw, 20px);
 }
 
 .photoFrame img {
-  width: 320px;
-  height: 320px;
+  width: clamp(110px, 22vw, 320px);
+  aspect-ratio: 1;
+  height: auto;
   object-fit: cover;
   display: block;
 }
 
 .domeWrap {
   position: relative;
-  width: 650px;
-  height: 650px;
+  width: var(--dome-size);
+  height: var(--dome-size);
   flex-shrink: 0;
 }
 
@@ -58,7 +66,7 @@
 
 .curvedTextBox {
   position: absolute;
-  top: -10px;
+  top: calc(var(--dome-size) * -0.015);
   left: 50%;
   transform: translateX(-50%);
   pointer-events: none;
@@ -69,7 +77,9 @@
   font-size: clamp(18px, 1.6vw, 25px);
   line-height: 1.5;
   max-width: 1200px;
-  margin-top: -120px;
+  /* Pulls the bio up into the empty space the taller dome column leaves under the
+     photo. Scales with the dome and is clamped so a small dome can't overlap it. */
+  margin-top: clamp(-120px, calc(var(--dome-size) * -0.185), 0px);
 }
 
 .bio p {

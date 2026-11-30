@@ -2,6 +2,8 @@
 
 Personal site for Chuer Yang, built from a Figma design.
 
+Live at **https://chuery.github.io** — deployed from `main` by GitHub Actions.
+
 ## Stack
 
 - **Vite** + **React** + **TypeScript**
